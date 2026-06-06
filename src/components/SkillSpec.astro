@@ -1,0 +1,101 @@
+---
+interface Props {
+  variant: 'biz' | 'tech';
+  name: string;
+  /** Optional role-lean tag, e.g. "Analytics · Engineering" */
+  tag?: string;
+  /** One-line definition of the skill */
+  what: string;
+  /** Named tools & techniques — the concrete stuff */
+  tools: string[];
+  /** What "good enough to get hired" actually looks like */
+  bar: string;
+  /** A concrete day-in-the-life task using this skill */
+  task: string;
+  /** How to build it + how to prove it */
+  prove: string;
+}
+const { variant, name, tag, what, tools, bar, task, prove } = Astro.props;
+---
+
+<article class:list={['skill', `skill--${variant}`]}>
+  <div class="skill__top">
+    <h4 class="skill__name">{name}</h4>
+    {tag && <span class:list={['pill', `pill--${variant}`]}>{tag}</span>}
+  </div>
+  <p class="skill__what">{what}</p>
+
+  <div class="skill__tools">
+    {tools.map((t) => <span class="skill__tool">{t}</span>)}
+  </div>
+
+  <dl class="skill__rows">
+    <div class="skill__row">
+      <dt>Expected level</dt>
+      <dd set:html={bar} />
+    </div>
+    <div class="skill__row">
+      <dt>On the job <span class="footnote-mark">*</span></dt>
+      <dd set:html={task} />
+    </div>
+    <div class="skill__row">
+      <dt>Build &amp; prove it</dt>
+      <dd set:html={prove} />
+    </div>
+  </dl>
+</article>
+
+<style>
+  .skill {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    margin: 0 0 16px;
+    background: var(--surface);
+  }
+  .skill--biz { border-left: 2px solid color-mix(in srgb, var(--biz) 55%, var(--border)); }
+  .skill--tech { border-left: 2px solid color-mix(in srgb, var(--tech) 55%, var(--border)); }
+
+  .skill__top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
+  .skill__name { font-family: var(--sans); font-size: 1.08rem; font-weight: 600; margin: 0; color: var(--text); }
+  .skill__what { margin: 0.5rem 0 0.9rem; color: var(--text-dim); font-size: 1.0rem; line-height: 1.5; }
+
+  .skill__tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.1rem; }
+  .skill__tool {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--text-dim);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 0.25em 0.55em;
+  }
+
+  .skill__rows { margin: 0; display: grid; gap: 0; }
+  .skill__row {
+    display: grid;
+    grid-template-columns: 132px 1fr;
+    gap: 18px;
+    padding: 11px 0;
+    border-top: 1px solid var(--border-soft);
+  }
+  .skill__row dt {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    padding-top: 0.15em;
+  }
+  .skill__row dd { margin: 0; color: var(--text-dim); font-size: 0.97rem; line-height: 1.55; }
+  .skill__row dd :global(strong) { color: var(--text); font-weight: 600; }
+  .skill__row dd :global(code) {
+    font-family: var(--mono); font-size: 0.85em;
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 0.08em 0.35em; border-radius: 4px; color: var(--code-text);
+  }
+
+  @media (max-width: 560px) {
+    .skill__row { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>

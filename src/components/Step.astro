@@ -1,0 +1,36 @@
+---
+interface Props {
+  variant: 'biz' | 'tech';
+  title: string;
+  summary: string;
+  roleTags?: string[];
+}
+const { variant, title, summary, roleTags = [] } = Astro.props;
+---
+
+<li class="step">
+  <div class="step__head">
+    <h3 class="step__title">{title}</h3>
+    {
+      roleTags.length > 0 && (
+        <div class="step__tags">
+          {roleTags.map((t) => (
+            <span class:list={['pill', `pill--${variant}`]}>{t}</span>
+          ))}
+        </div>
+      )
+    }
+  </div>
+  <p class="step__summary">{summary}</p>
+  <div class="prose step__body">
+    <slot />
+  </div>
+</li>
+
+<style>
+  .step__head { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: baseline; justify-content: space-between; }
+  .step__title { margin: 0 0 0.15em; }
+  .step__tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .step__summary { margin: 0.3rem 0 1.2rem; color: var(--text-dim); font-size: 1.1rem; line-height: 1.5; }
+  .step__body { font-size: 1.0rem; }
+</style>

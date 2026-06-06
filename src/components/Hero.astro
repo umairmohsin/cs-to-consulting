@@ -1,0 +1,28 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+}
+const { eyebrow, title, subtitle } = Astro.props;
+---
+
+<section class="hero section">
+  <div class="wrap">
+    {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+    <h1 class="hero__title"><slot name="title">{title}</slot></h1>
+    {subtitle && <p class="lead hero__sub">{subtitle}</p>}
+    <div class="hero__actions">
+      <slot name="actions" />
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .hero { padding-top: 72px; padding-bottom: 36px; }
+  .hero__title { max-width: 16ch; }
+  .hero__title :global(.serif-i) { color: var(--text); }
+  .hero__sub { margin-top: 1.4rem; font-size: 1.22rem; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2rem; }
+</style>

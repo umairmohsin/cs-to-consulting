@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#11182e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f5a524"/>
+      <stop offset="0.55" stop-color="#6366f1"/>
+      <stop offset="1" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="20%" cy="0%" r="80%">
+      <stop offset="0" stop-color="#6366f1" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="0" y="0" width="1200" height="8" fill="url(#accent)"/>
+
+  <g font-family="Inter, system-ui, sans-serif">
+    <text x="80" y="150" font-size="26" font-weight="700" letter-spacing="6" fill="#7682a6">FROM A CS DEGREE INTO</text>
+    <text x="78" y="265" font-size="92" font-weight="800" fill="#e8ecf6">Consulting</text>
+    <text x="80" y="370" font-size="40" font-weight="600" fill="#aab4d4">Two clear pathways. One field guide.</text>
+
+    <!-- pills -->
+    <g>
+      <rect x="80" y="430" width="300" height="70" rx="35" fill="rgba(245,165,36,0.14)" stroke="#f5a524"/>
+      <text x="230" y="475" font-size="30" font-weight="700" fill="#f5a524" text-anchor="middle">Business</text>
+
+      <rect x="404" y="430" width="320" height="70" rx="35" fill="rgba(45,212,191,0.14)" stroke="#2dd4bf"/>
+      <text x="564" y="475" font-size="30" font-weight="700" fill="#2dd4bf" text-anchor="middle">Technical · AI &amp; Data</text>
+    </g>
+
+    <text x="80" y="568" font-size="26" fill="#7682a6">For students breaking in · GCC &amp; abroad</text>
+  </g>
+
+  <!-- code mark -->
+  <g transform="translate(1000,470)">
+    <rect x="-70" y="-70" width="140" height="140" rx="32" fill="#161f3a" stroke="#2a3760"/>
+    <text x="0" y="14" font-family="ui-monospace, monospace" font-size="56" font-weight="700" fill="url(#accent)" text-anchor="middle">&lt;/&gt;</text>
+  </g>
+</svg>

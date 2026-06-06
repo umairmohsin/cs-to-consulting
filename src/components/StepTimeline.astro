@@ -1,0 +1,65 @@
+---
+// Renders an ordered list of rendered content sections as a numbered timeline.
+// Each entry: { title, icon, summary, roleTags?, Body (rendered astro component) }
+interface Entry {
+  title: string;
+  icon: string;
+  summary: string;
+  roleTags?: string[];
+}
+interface Props {
+  variant: 'biz' | 'tech';
+  entries: Entry[];
+}
+const { variant } = Astro.props;
+---
+
+<ol class:list={['timeline', `timeline--${variant}`]}>
+  <slot />
+</ol>
+
+<style>
+  .timeline { list-style: none; counter-reset: step; padding: 0; margin: 0; }
+  .timeline :global(.step) {
+    counter-increment: step;
+    position: relative;
+    padding: 0 0 56px 68px;
+  }
+  .timeline :global(.step::before) {
+    content: counter(step, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: -2px;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    font-family: var(--mono);
+    font-weight: 500;
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    z-index: 2;
+  }
+  .timeline--biz :global(.step::before) { color: var(--biz); border-color: color-mix(in srgb, var(--biz) 40%, transparent); }
+  .timeline--tech :global(.step::before) { color: var(--tech); border-color: color-mix(in srgb, var(--tech) 40%, transparent); }
+  /* connector line */
+  .timeline :global(.step::after) {
+    content: '';
+    position: absolute;
+    left: 21px;
+    top: 46px;
+    bottom: 0;
+    width: 1px;
+    background: var(--border-soft);
+  }
+  .timeline :global(.step:last-child::after) { display: none; }
+
+  @media (max-width: 560px) {
+    .timeline :global(.step) { padding-left: 56px; }
+    .timeline :global(.step::before) { width: 36px; height: 36px; font-size: 0.76rem; }
+    .timeline :global(.step::after) { left: 18px; top: 40px; }
+  }
+</style>

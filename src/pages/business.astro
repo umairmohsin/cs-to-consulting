@@ -1,0 +1,65 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import StepTimeline from '../components/StepTimeline.astro';
+import Step from '../components/Step.astro';
+
+const sections = (await getCollection('business')).sort((a, b) => a.data.order - b.data.order);
+// Pre-render each section's body
+const rendered = await Promise.all(
+  sections.map(async (s) => ({ data: s.data, Content: (await s.render()).Content })),
+);
+---
+
+<BaseLayout
+  active="business"
+  title="Business Consulting for CS grads · CS → Consulting"
+  description="A practical roadmap into strategy & management consulting for computer-science students, core skills, how your CS background helps, a worked example, and a 30/60/90-day plan."
+>
+  <Hero
+    eyebrow="Pathway 1 · Strategy & management"
+    title="Business Consulting"
+  >
+    <h1 slot="title" class="hero__title">Business Consulting</h1>
+    <p class="lead hero__sub">
+      You own the <strong>decision</strong>: turning an ambiguous, high-stakes question into a
+      recommendation an executive can act on. Here's the roadmap, and how your CS background becomes
+      an edge instead of a detour.
+    </p>
+    <div slot="actions">
+      <span class="pill pill--biz">Structured problem-solving</span>
+      <span class="pill pill--biz">Financial modelling</span>
+      <span class="pill pill--biz">Storylining</span>
+      <span class="pill pill--biz">PowerBI</span>
+    </div>
+  </Hero>
+
+  <section class="section" style="padding-top: 16px;">
+    <div class="wrap read">
+      <StepTimeline variant="biz" entries={[]}>
+        {
+          rendered.map(({ data, Content }) => (
+            <Step
+              variant="biz"
+              title={data.title}
+              summary={data.summary}
+              roleTags={data.roleTags}
+            >
+              <Content />
+            </Step>
+          ))
+        }
+      </StepTimeline>
+
+      <div class="card" style="margin-top: 24px;">
+        <h3 style="margin-top:0;">Curious whether technical fits you better?</h3>
+        <p>Compare the tracks, or take the 60-second quiz.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 4px;">
+          <a href="/technical" class="btn btn--tech">See the technical track</a>
+          <a href="/#quiz" class="btn btn--ghost">Take the quiz</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

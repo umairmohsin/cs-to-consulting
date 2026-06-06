@@ -1,0 +1,61 @@
+---
+// Decorative hero illustration: one CS origin branching into two paths.
+// Colours come from scoped CSS classes (not presentation attrs) so CSS
+// variables resolve reliably across browsers and adapt to light/dark.
+---
+
+<div class="hero-art" aria-hidden="true">
+  <svg viewBox="0 0 480 380" fill="none" xmlns="http://www.w3.org/2000/svg" role="img">
+    <!-- connectors -->
+    <path d="M98 190 H150" class="s-border" stroke-width="2.5" />
+    <path d="M150 190 C 214 190 216 92 286 92" class="s-biz" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M150 190 C 214 190 216 288 286 288" class="s-tech" stroke-width="2.5" stroke-linecap="round" />
+
+    <!-- skill twigs -->
+    <path d="M432 78 h28 M432 92 h40 M432 106 h22" class="s-biz" stroke-width="2" stroke-linecap="round" opacity="0.5" />
+    <path d="M432 274 h28 M432 288 h40 M432 302 h22" class="s-tech" stroke-width="2" stroke-linecap="round" opacity="0.5" />
+
+    <!-- split dot -->
+    <circle cx="150" cy="190" r="6" class="f-faint" />
+
+    <!-- origin node -->
+    <circle cx="64" cy="190" r="34" class="f-surface s-faint" stroke-width="2" />
+    <text x="64" y="191" text-anchor="middle" dominant-baseline="central" class="t-mono">CS</text>
+
+    <!-- business node -->
+    <rect x="286" y="64" width="146" height="56" rx="14" class="f-bizsoft s-biz" stroke-width="2" />
+    <circle cx="312" cy="92" r="6" class="f-biz" />
+    <text x="332" y="93" dominant-baseline="central" class="t-sans">Business</text>
+
+    <!-- technical node -->
+    <rect x="286" y="260" width="146" height="56" rx="14" class="f-techsoft s-tech" stroke-width="2" />
+    <circle cx="312" cy="288" r="6" class="f-tech" />
+    <text x="332" y="289" dominant-baseline="central" class="t-sans">Technical</text>
+
+    <!-- floating accent dots -->
+    <circle cx="150" cy="120" r="3.5" class="f-biz" opacity="0.5" />
+    <circle cx="120" cy="250" r="3.5" class="f-tech" opacity="0.5" />
+    <circle cx="244" cy="150" r="3" class="f-faint" opacity="0.6" />
+    <circle cx="244" cy="232" r="3" class="f-faint" opacity="0.6" />
+  </svg>
+</div>
+
+<style>
+  .hero-art { width: 100%; max-width: 520px; }
+  .hero-art svg { width: 100%; height: auto; display: block; }
+
+  .s-border { stroke: var(--border); }
+  .s-biz { stroke: var(--biz); }
+  .s-tech { stroke: var(--tech); }
+  .s-faint { stroke: var(--text-faint); }
+
+  .f-surface { fill: var(--surface); }
+  .f-biz { fill: var(--biz); }
+  .f-tech { fill: var(--tech); }
+  .f-faint { fill: var(--text-faint); }
+  .f-bizsoft { fill: var(--biz-soft); }
+  .f-techsoft { fill: var(--tech-soft); }
+
+  .t-sans { fill: var(--text); font-family: var(--sans); font-size: 17px; font-weight: 600; }
+  .t-mono { fill: var(--text); font-family: var(--mono); font-size: 20px; font-weight: 600; }
+</style>

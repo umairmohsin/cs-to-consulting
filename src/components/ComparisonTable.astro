@@ -1,0 +1,80 @@
+---
+interface Row {
+  dimension: string;
+  biz: string;
+  tech: string;
+}
+const rows: Row[] = [
+  {
+    dimension: 'Core output',
+    biz: 'Decisions, strategy decks, business cases',
+    tech: 'Working data products, models, pipelines, AI use-cases',
+  },
+  {
+    dimension: 'Daily tools',
+    biz: 'Excel, PowerPoint, PowerBI, frameworks',
+    tech: 'SQL, Python, cloud, PowerBI/Tableau, LLM tooling',
+  },
+  {
+    dimension: 'CS skills that transfer',
+    biz: 'Logical structuring, data fluency, automation',
+    tech: 'Coding, systems thinking, ML/data foundations',
+  },
+  {
+    dimension: 'What you sell',
+    biz: '"What should we do?"',
+    tech: '"How do we build & run it?"',
+  },
+  {
+    dimension: 'Client interaction',
+    biz: 'Heavy storytelling & stakeholder management',
+    tech: 'Translating tech into business outcomes',
+  },
+  {
+    dimension: 'Typical entry roles',
+    biz: 'Business Analyst, Strategy Analyst',
+    tech: 'Data Analyst, Data/AI Consultant, Data Engineer',
+  },
+];
+---
+
+<div class="cmp">
+  <table class="cmp__table">
+    <thead>
+      <tr>
+        <th></th>
+        <th class="cmp__biz">Business Consulting</th>
+        <th class="cmp__tech">Technical Consulting</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        rows.map((r) => (
+          <tr>
+            <th scope="row">{r.dimension}</th>
+            <td>{r.biz}</td>
+            <td>{r.tech}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .cmp { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+  .cmp__table { width: 100%; border-collapse: collapse; min-width: 560px; }
+  .cmp__table th, .cmp__table td {
+    text-align: left;
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    font-size: 0.94rem;
+  }
+  .cmp__table thead th { font-size: 0.98rem; }
+  .cmp__table tbody th { color: var(--text); font-weight: 600; width: 26%; }
+  .cmp__table td { color: var(--text-dim); }
+  .cmp__biz { color: var(--biz); }
+  .cmp__tech { color: var(--tech); }
+  .cmp__table tbody tr:last-child th, .cmp__table tbody tr:last-child td { border-bottom: 0; }
+</style>

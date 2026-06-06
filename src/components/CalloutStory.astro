@@ -1,0 +1,40 @@
+---
+interface Props {
+  title?: string;
+  region?: 'GCC' | 'Abroad' | 'Both';
+}
+const { title = 'From my own path', region = 'Both' } = Astro.props;
+---
+
+<aside class="story">
+  <div class="story__badge">
+    <span class="story__avatar">★</span>
+    <div>
+      <p class="story__label">{title}</p>
+      <p class="story__region">{region === 'Both' ? 'GCC & abroad' : region}</p>
+    </div>
+  </div>
+  <div class="prose story__body">
+    <slot />
+  </div>
+</aside>
+
+<style>
+  .story {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    margin: 16px 0 28px;
+  }
+  .story__badge { display: flex; align-items: center; gap: 12px; margin-bottom: 0.8rem; }
+  .story__avatar {
+    width: 38px; height: 38px; display: grid; place-items: center;
+    border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border);
+    color: var(--text-dim); font-size: 0.95rem;
+  }
+  .story__label { margin: 0; font-weight: 600; color: var(--text); font-size: 0.95rem; }
+  .story__region { margin: 0; font-size: 0.78rem; color: var(--text-faint); letter-spacing: 0.03em; }
+  .story__body { font-size: 1.0rem; }
+  .story__body :global(p:last-child) { margin-bottom: 0; }
+</style>

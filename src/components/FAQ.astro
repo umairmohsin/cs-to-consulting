@@ -1,0 +1,41 @@
+---
+interface QA { q: string; a: string; }
+interface Props { items: QA[]; }
+const { items } = Astro.props;
+---
+
+<div class="faq">
+  {
+    items.map((item) => (
+      <details class="faq__item">
+        <summary class="faq__q">{item.q}</summary>
+        <p class="faq__a">{item.a}</p>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .faq { display: grid; gap: 12px; }
+  .faq__item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 4px 18px;
+  }
+  .faq__q {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text);
+    padding: 14px 0;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+  }
+  .faq__q::-webkit-details-marker { display: none; }
+  .faq__q::after { content: '+'; color: var(--text-faint); font-size: 1.3rem; }
+  .faq__item[open] .faq__q::after { content: '–'; }
+  .faq__a { margin: 0 0 16px; color: var(--text-dim); }
+</style>

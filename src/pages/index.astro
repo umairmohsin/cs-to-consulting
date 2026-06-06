@@ -1,0 +1,224 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroArt from '../components/HeroArt.astro';
+import PathQuiz from '../components/PathQuiz.tsx';
+import PathCard from '../components/PathCard.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+
+const edges = [
+  {
+    n: '01',
+    accent: 'biz',
+    h: 'You already debug',
+    p: 'Breaking a system into parts is the exact move consulting calls an issue tree. You do it on instinct, most people have to be taught it.',
+  },
+  {
+    n: '02',
+    accent: 'tech',
+    h: 'Data is not scary to you',
+    p: 'A messy dataset or a 40-tab model makes most graduates freeze. You open it and start working. That composure reads as competence.',
+  },
+  {
+    n: '03',
+    accent: 'link',
+    h: 'You can make things',
+    p: 'A small script or a clean model that saves the team an afternoon is the fastest way a new joiner earns trust. Few of your peers can do it.',
+  },
+];
+---
+
+<BaseLayout active="home">
+  <!-- Hero -->
+  <section class="lp-hero">
+    <div class="wrap lp-hero__inner">
+      <div class="lp-hero__copy">
+        <p class="eyebrow">A field guide for CS students · GCC &amp; abroad</p>
+        <h1 class="lp-hero__title">
+          A computer-science degree is a <span class="serif-i">good</span> way into consulting.
+        </h1>
+        <p class="lead lp-hero__sub">
+          Your CS degree isn't a detour into consulting it's a head start. This one treats it as
+          the advantage and lays out two honest pathways: <strong>Business</strong> consulting
+          (strategy &amp; management) and <strong>Technical</strong> consulting (AI &amp; data).
+        </p>
+        <div class="lp-hero__actions">
+          <a href="#quiz" class="btn btn--primary">Find your path</a>
+          <a href="#paths" class="btn btn--ghost">Compare the two</a>
+        </div>
+      </div>
+      <div class="lp-hero__art">
+        <HeroArt />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why CS is an advantage -->
+  <section class="section--tight">
+    <div class="wrap">
+      <p class="eyebrow">Why you start ahead</p>
+      <div class="edges">
+        {
+          edges.map((e) => (
+            <div class:list={['edge', `edge--${e.accent}`]}>
+              <span class="edge__badge">
+                {e.n === '01' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="6" cy="5" r="2.4" />
+                    <circle cx="6" cy="19" r="2.4" />
+                    <circle cx="17" cy="5" r="2.4" />
+                    <path d="M6 7.4v9.2" />
+                    <path d="M6 12h7a4 4 0 0 0 4-4V7.4" />
+                  </svg>
+                )}
+                {e.n === '02' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <ellipse cx="12" cy="5.5" rx="8" ry="3" />
+                    <path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
+                    <path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
+                  </svg>
+                )}
+                {e.n === '03' && (
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14.7 6.3a3.8 3.8 0 0 0-5 5L4 17v3h3l5.7-5.7a3.8 3.8 0 0 0 5-5l-2.4 2.4-2-.4-.4-2 2.4-2.4z" />
+                  </svg>
+                )}
+              </span>
+              <h3 class="edge__h">{e.h}</h3>
+              <p class="edge__p">{e.p}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="section section--alt">
+    <div class="wrap">
+      <div class="quiz-intro">
+        <p class="eyebrow">Not sure which way to go</p>
+        <h2>Six questions. Sixty seconds. No sign-up.</h2>
+        <p class="lead">
+          It won't decide your career, but it's a fast, honest read on which roadmap to start with,
+          based on how you actually like to work.
+        </p>
+      </div>
+      <PathQuiz client:visible />
+    </div>
+  </section>
+
+  <!-- Two paths -->
+  <section id="paths" class="section">
+    <div class="wrap">
+      <p class="eyebrow">The two pathways</p>
+      <h2>Same problems. Different centre of gravity.</h2>
+      <p class="lead" style="margin-bottom: 36px;">
+        Business and technical consultants often sit in the same room on the same problem. The
+        difference is what you own, the <em>decision</em>, or the <em>thing that gets built</em>.
+        Plenty of CS grads start technical and grow into business-facing work; the rare person who
+        does both is paid accordingly.
+      </p>
+      <div class="grid-2">
+        <PathCard
+          variant="biz"
+          title="Business Consulting"
+          tagline="Strategy & management. You own the decision: what should the client do, and why should they believe you?"
+          forWho="like framing ambiguous problems, communicating, and influencing people more senior than you."
+          skills={['Structured problem-solving', 'Financial modelling', 'Storylining', 'PowerBI', 'Stakeholder management']}
+          href="/business"
+        />
+        <PathCard
+          variant="tech"
+          title="Technical Consulting"
+          tagline="AI & data. You own the how: the data products, models, and AI that turn a strategy into something real."
+          forWho="like building, want to stay close to the keyboard, and enjoy making data and AI actually work in production."
+          skills={['SQL', 'Python', 'PowerBI / Tableau', 'Pipelines & cloud', 'GenAI / LLMs']}
+          href="/technical"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section class="section--tight">
+    <div class="wrap">
+      <h2>Side by side</h2>
+      <p class="lead" style="margin-bottom: 28px;">How the two tracks differ once you're actually doing the work.</p>
+      <ComparisonTable />
+    </div>
+  </section>
+
+  <!-- Closing -->
+  <section class="section">
+    <div class="wrap read">
+      <h2>If you remember one thing</h2>
+      <p class="lead">
+        Both paths reward the same move: take something big, vague, and intimidating and break it
+        into parts simple enough that a non-technical person can follow your thinking and agree with
+        your answer. That's the whole job. Your CS background just means you've been practising it
+        for years.
+      </p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 24px;">
+        <a href="/resources" class="btn btn--primary">The meta-skill &amp; resources</a>
+        <a href="#quiz" class="btn btn--ghost">Take the quiz</a>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    .lp-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 64px 0 44px;
+      background:
+        radial-gradient(58% 70% at 88% 22%, color-mix(in srgb, var(--tech) 10%, transparent), transparent 70%),
+        radial-gradient(52% 64% at 72% 92%, color-mix(in srgb, var(--biz) 9%, transparent), transparent 70%);
+    }
+    .lp-hero__inner {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .lp-hero__title {
+      font-size: clamp(2.3rem, 5vw, 3.5rem);
+      max-width: 15ch;
+      margin: 0;
+    }
+    .lp-hero__sub { margin: 1.3rem 0 0; }
+    .lp-hero__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 2rem; }
+    .lp-hero__art { display: flex; justify-content: center; }
+
+    .edges {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .edge { padding: 28px; border-right: 1px solid var(--border); }
+    .edge:last-child { border-right: 0; }
+    .edge__badge {
+      display: grid; place-items: center;
+      width: 42px; height: 42px; border-radius: 11px;
+      border: 1px solid var(--border); margin-bottom: 16px;
+    }
+    .edge__badge svg { width: 21px; height: 21px; }
+    .edge--biz .edge__badge { color: var(--biz); background: var(--biz-soft); border-color: color-mix(in srgb, var(--biz) 35%, transparent); }
+    .edge--tech .edge__badge { color: var(--tech); background: var(--tech-soft); border-color: color-mix(in srgb, var(--tech) 35%, transparent); }
+    .edge--link .edge__badge { color: var(--link); background: color-mix(in srgb, var(--link) 12%, transparent); border-color: color-mix(in srgb, var(--link) 35%, transparent); }
+    .edge__h { margin: 0 0 0.5rem; font-size: 1.2rem; }
+    .edge__p { margin: 0; font-size: 0.98rem; }
+    .quiz-intro { margin-bottom: 32px; max-width: 60ch; }
+
+    @media (max-width: 860px) {
+      .lp-hero__inner { grid-template-columns: 1fr; gap: 28px; }
+      .lp-hero__art { max-width: 380px; }
+    }
+    @media (max-width: 760px) {
+      .edges { grid-template-columns: 1fr; }
+      .edge { border-right: 0; border-bottom: 1px solid var(--border); }
+      .edge:last-child { border-bottom: 0; }
+    }
+  </style>
+</BaseLayout>

@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import FAQ from '../components/FAQ.astro';
+
+const shared = (await getCollection('shared')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(
+  shared.map(async (s) => ({ data: s.data, Content: (await s.render()).Content })),
+);
+
+const faqs = [
+  {
+    q: 'Do I need an MBA to get into consulting?',
+    a: 'No. For entry-level roles a strong degree, structured thinking, and a good case performance matter far more. An MBA is one route to senior entry, not a requirement, especially for technical tracks where skills and a portfolio speak loudest.',
+  },
+  {
+    q: 'Business or technical, which pays more or grows faster?',
+    a: 'Both can pay very well and lead to partner/principal levels. Business consulting historically has the clearer path to senior leadership; technical consulting is in extremely high demand right now (especially AI), so the market is excellent. Pick based on what energises you, that\'s what you\'ll be good at.',
+  },
+  {
+    q: 'Can I switch tracks later?',
+    a: 'Yes, and many do. Starting technical and moving toward business-facing roles is a common, valuable path, the "translator" who understands both is rare. The reverse happens too. Your first role is a starting point, not a life sentence.',
+  },
+  {
+    q: 'Is my CS degree a disadvantage versus business graduates?',
+    a: 'The opposite, used well. You bring decomposition, data fluency, and automation that business grads often lack. The work is reframing those strengths in business language, which this guide is built to help you do.',
+  },
+  {
+    q: 'GCC or abroad, where should I start?',
+    a: 'Depends on your goals, ties, and work authorisation. The GCC has a huge, tech-forward transformation agenda and values relationships; Europe/North America have structured recruiting funnels but visa constraints for internationals. Decide your primary market early, it changes your timeline and networking, but keep your transferable core strong.',
+  },
+  {
+    q: 'How important are case interviews?',
+    a: 'For business roles, decisive, they are a performance skill you must practise live, ideally 15+ reps. For technical roles you\'ll often face a lighter case plus a technical/SQL screen and a discussion of your portfolio. Either way, the structured-thinking muscle matters.',
+  },
+];
+---
+
+<BaseLayout
+  active="resources"
+  title="Resources, the meta-skill & FAQ · CS → Consulting"
+  description="The universal consulting meta-skill, GCC vs abroad guidance, the full toolkit per track, a jargon glossary, and FAQs for CS students breaking into consulting."
+>
+  <Hero eyebrow="Reference" title="Resources and reference">
+    <h1 slot="title" class="hero__title">Resources and reference </h1>
+    <p class="lead hero__sub">
+      The cross-cutting material that applies to both tracks, the meta-skill, market navigation,
+      tooling, jargon, and the questions students ask most.
+    </p>
+  </Hero>
+
+  {
+    rendered.map(({ data, Content }) => (
+      <section class="section--tight" id={data.title.toLowerCase().replace(/[^a-z]+/g, '-')}>
+        <div class="wrap read">
+          <h2>{data.title}</h2>
+          <p class="lead" style="margin-bottom: 22px;">{data.summary}</p>
+          <div class="prose">
+            <Content />
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <hr class="divider" />
+
+  <section class="section">
+    <div class="wrap read">
+      <p class="eyebrow">Questions students actually ask</p>
+      <h2>FAQ</h2>
+      <p class="lead" style="margin-bottom: 28px;">Straight answers to the things people DM about.</p>
+      <FAQ items={faqs} />
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="wrap read">
+      <div class="card" style="text-align:center;">
+        <h3>Ready to pick a lane?</h3>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top: 8px;">
+          <a href="/business" class="btn btn--biz">Business track →</a>
+          <a href="/technical" class="btn btn--tech">Technical track →</a>
+          <a href="/#quiz" class="btn btn--ghost">Take the quiz</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

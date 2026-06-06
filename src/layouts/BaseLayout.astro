@@ -1,0 +1,221 @@
+---
+import '../styles/global.css';
+import ThemeToggle from '../components/ThemeToggle.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Active nav key for highlighting */
+  active?: 'home' | 'business' | 'technical' | 'resources';
+}
+
+const {
+  title = 'CS → Consulting · A guide for computer-science students breaking into consulting',
+  description = 'Two clear pathways from a CS degree into consulting: business (strategy/management) and technical (AI & data). Practical roadmaps, a path-chooser quiz, and how to navigate the GCC and abroad.',
+  active = 'home',
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og-image.png', Astro.site).href;
+
+const nav = [
+  { key: 'home', label: 'Home', href: '/' },
+  { key: 'business', label: 'Business', href: '/business' },
+  { key: 'technical', label: 'Technical', href: '/technical' },
+  { key: 'resources', label: 'Resources', href: '/resources' },
+];
+
+const LINKEDIN = 'https://www.linkedin.com/in/muhammad-umair-mohsin/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,460;9..144,540;9..144,600&family=Inter:wght@400;500;550;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <!-- Open Graph / LinkedIn -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap site-header__inner">
+        <a href="/" class="brand">
+          <span class="brand__text">CS <span class="brand__arrow">→</span> Consulting</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          {
+            nav.map((item) => (
+              <a
+                href={item.href}
+                class:list={['site-nav__link', { 'is-active': active === item.key }]}
+              >
+                {item.label}
+              </a>
+            ))
+          }
+          <a
+            href={LINKEDIN}
+            target="_blank"
+            rel="noopener"
+            class="site-nav__cta"
+            aria-label="Connect on LinkedIn"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM0 8h5v16H0V8zm7.5 0h4.78v2.19h.07c.67-1.2 2.3-2.46 4.73-2.46 5.06 0 6 3.33 6 7.66V24h-5v-7.4c0-1.77-.03-4.05-2.47-4.05-2.47 0-2.85 1.93-2.85 3.92V24h-5V8z" />
+            </svg>
+            <span class="site-nav__cta-label">Connect</span>
+          </a>
+          <ThemeToggle />
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap site-footer__inner">
+        <div>
+          <p class="site-footer__title">CS → Consulting</p>
+          <p class="site-footer__note">
+            A field guide for computer-science students moving into consulting,
+            built from real experience across the GCC and abroad.
+          </p>
+        </div>
+        <div class="site-footer__links">
+          <a href="/business">Business track</a>
+          <a href="/technical">Technical track</a>
+          <a href="/resources">Resources</a>
+          <a href={LINKEDIN} target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="wrap site-footer__legal">
+        <span>© {new Date().getFullYear()} · Made for students breaking in.</span>
+        <span>Found it useful? Share it forward.</span>
+      </div>
+    </footer>
+
+    <style>
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: blur(10px);
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .site-header__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 66px;
+      }
+      .brand { display: flex; align-items: center; font-weight: 600; font-size: 0.98rem; letter-spacing: 0.01em; }
+      .brand__arrow { color: var(--text-faint); margin: 0 0.15em; }
+      .site-nav { display: flex; align-items: center; gap: 0.15rem; }
+      .site-nav__link {
+        position: relative;
+        padding: 0.45em 0.8em;
+        font-size: 0.92rem;
+        font-weight: 450;
+        color: var(--text-dim);
+      }
+      .site-nav__link:hover { color: var(--text); }
+      .site-nav__link.is-active { color: var(--text); }
+      .site-nav__cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45em;
+        margin-left: 0.5rem;
+        padding: 0.4em 0.85em;
+        border-radius: 8px;
+        border: 1px solid color-mix(in srgb, var(--link) 45%, var(--border));
+        font-size: 0.9rem;
+        font-weight: 550;
+        color: var(--link);
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      }
+      .site-nav__cta:hover {
+        background: color-mix(in srgb, var(--link) 12%, transparent);
+        border-color: var(--link);
+      }
+      .site-nav__cta svg { width: 15px; height: 15px; flex: 0 0 auto; }
+      .site-nav__link.is-active::after {
+        content: '';
+        position: absolute;
+        left: 0.8em; right: 0.8em; bottom: -23px;
+        height: 1px;
+        background: var(--text);
+      }
+
+      .site-footer {
+        margin-top: 40px;
+        border-top: 1px solid var(--border-soft);
+        background: var(--bg-2);
+        padding: 56px 0 30px;
+      }
+      .site-footer__inner {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 32px;
+      }
+      .site-footer__title { font-family: var(--serif); color: var(--text); font-weight: 540; font-size: 1.15rem; margin: 0 0 0.4em; }
+      .site-footer__note { max-width: 46ch; margin: 0; font-size: 0.96rem; }
+      .site-footer__links { display: flex; flex-direction: column; gap: 0.55rem; align-items: flex-start; }
+      .site-footer__links a { color: var(--text-dim); font-size: 0.95rem; }
+      .site-footer__links a:hover { color: var(--text); }
+      .site-footer__legal {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 28px;
+        padding-top: 18px;
+        border-top: 1px solid var(--border);
+        color: var(--text-faint);
+        font-size: 0.85rem;
+      }
+      @media (max-width: 680px) {
+        .site-nav__link { padding: 0.45em 0.5em; font-size: 0.86rem; }
+        .site-nav__cta { margin-left: 0.3rem; padding: 0.4em 0.55em; }
+        .site-nav__cta-label { display: none; }
+        .site-footer__inner { grid-template-columns: 1fr; }
+        .site-footer__legal { flex-direction: column; gap: 0.4rem; }
+      }
+    </style>
+  </body>
+</html>

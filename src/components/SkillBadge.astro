@@ -1,0 +1,23 @@
+---
+interface Props {
+  label: string;
+  variant?: 'biz' | 'tech' | 'neutral';
+}
+const { label, variant = 'neutral' } = Astro.props;
+---
+<span class:list={['skillbadge', `skillbadge--${variant}`]}>{label}</span>
+
+<style>
+  .skillbadge {
+    display: inline-block;
+    font-size: 0.84rem;
+    font-weight: 500;
+    padding: 0.4em 0.85em;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-dim);
+  }
+  .skillbadge--biz { color: var(--biz); border-color: var(--biz); background: var(--biz-soft); }
+  .skillbadge--tech { color: var(--tech); border-color: var(--tech); background: var(--tech-soft); }
+</style>

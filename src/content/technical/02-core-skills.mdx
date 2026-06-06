@@ -1,0 +1,79 @@
+---
+title: The core skills to build
+order: 2
+icon: ""
+summary: "A shared foundation, then depth in one niche. Tags show which role each skill belongs to."
+roleTags: ["AI", "Analytics", "Engineering"]
+---
+
+import SkillSpec from '../../components/SkillSpec.astro';
+
+Everyone needs SQL and Python. After that, go deep in **one** niche (Analytics, Engineering, or AI) rather than spread thin across all three. Depth is what gets you hired and what a client will pay for; breadth comes later, on the job.
+
+<SkillSpec
+  variant="tech"
+  name="SQL & data modelling"
+  tag="Every niche"
+  what={`The single highest-leverage technical skill. If you can think in tables and joins, you can contribute to almost any data or AI project from day one.`}
+  tools={['JOINs', 'GROUP BY / aggregation', 'Window functions', 'CTEs', 'Query plans & indexing', 'Dimensional modelling (star schema)']}
+  bar={`<strong>To get hired:</strong> write a multi-table query with a window function from memory, and reason about why a slow query is slow. <strong>Nice-to-have:</strong> warehouse-specific SQL (BigQuery / Snowflake) and turning raw tables into clean, reusable marts.`}
+  task={`A client asks "which customers are at risk?", you turn that into a query across five messy tables and, just as importantly, a defensible definition of "at risk."`}
+  prove={`<strong>Build:</strong> drill on a real dataset until joins and window functions are automatic. <strong>Prove:</strong> a public SQL notebook or a small <code>dbt</code> project on GitHub.`}
+/>
+
+<SkillSpec
+  variant="tech"
+  name="Python"
+  tag="Every niche"
+  what={`Your general-purpose tool for cleaning data, automating the boring parts, and gluing systems together.`}
+  tools={['pandas / polars', 'Jupyter notebooks', 'requests / REST APIs', 'virtualenvs (uv, poetry)', 'Clean scripting & functions']}
+  bar={`<strong>To get hired:</strong> load a messy file, clean and aggregate it in pandas, and write a readable script another person can run. <strong>Nice-to-have:</strong> packaging, basic tests, type hints, and confident git.`}
+  task={`Automate a report the client currently rebuilds by hand every week, turning a two-hour chore into a one-click script.`}
+  prove={`<strong>Build:</strong> automate something you genuinely do by hand. <strong>Prove:</strong> a tidy GitHub repo whose README frames the <em>business</em> value, not just the code.`}
+/>
+
+<SkillSpec
+  variant="tech"
+  name="Statistics & ML foundations"
+  tag="Analytics · AI"
+  what={`Enough rigour not to mislead with a chart, and enough ML literacy to know when a model is, and isn't, the right tool.`}
+  tools={['Distributions & descriptive stats', 'Correlation vs causation', 'A/B testing basics', 'Regression & classification', 'Train / test & overfitting', 'Evaluation metrics']}
+  bar={`<strong>To get hired:</strong> explain in plain English what a model is doing and where it could go wrong, and spot a misleading statistic. <strong>Nice-to-have:</strong> hands-on scikit-learn, and the judgement to know when <em>not</em> to use ML.`}
+  task={`Push back when a client wants "an AI model" for something a simple average or business rule solves better, and prove your case with the numbers.`}
+  prove={`<strong>Build:</strong> one end-to-end ML mini-project: problem → data → model → evaluation. <strong>Prove:</strong> a write-up that's honest about limitations, not just headline accuracy.`}
+/>
+
+<SkillSpec
+  variant="tech"
+  name="Data visualisation & BI"
+  tag="Analytics niche"
+  what={`Turning data into dashboards and stories that drive a decision, for clients who live in PowerBI and read in dashboards, not notebooks.`}
+  tools={['PowerBI', 'DAX', 'Power Query (M)', 'Tableau', 'Dashboard & chart design', 'Metric definitions']}
+  bar={`<strong>To get hired:</strong> model data cleanly, write DAX measures, and design a dashboard a non-technical executive reads in seconds. <strong>Nice-to-have:</strong> genuine data-storytelling instinct and strong visual-design taste.`}
+  task={`Replace a client's sprawling, fragile spreadsheet with one dashboard their leadership trusts and actually opens.`}
+  prove={`<strong>Build:</strong> a PowerBI or Tableau project on a public dataset that answers a real question. <strong>Prove:</strong> a published, interactive link.`}
+/>
+
+<SkillSpec
+  variant="tech"
+  name="Pipelines, warehousing & cloud"
+  tag="Engineering niche"
+  what={`Building the reliable plumbing that gets clean, trustworthy data where it needs to be, the foundation everything else sits on.`}
+  tools={['ETL / ELT', 'dbt', 'Airflow / Dagster', 'Snowflake / BigQuery / Databricks', 'Spark basics', 'One cloud (Azure / AWS / GCP)']}
+  bar={`<strong>To get hired:</strong> build a small end-to-end pipeline, ingest → transform → store, that another person can run and trust. <strong>Nice-to-have:</strong> cost awareness, data-quality tests, and infrastructure basics.`}
+  task={`Stand up the data foundation so the client's reporting stops breaking every time a source file changes.`}
+  prove={`<strong>Build:</strong> an end-to-end pipeline on a cloud free tier with <code>dbt</code> transformations. <strong>Prove:</strong> a clean repo plus a simple architecture diagram.`}
+/>
+
+<SkillSpec
+  variant="tech"
+  name="GenAI / LLM engineering"
+  tag="AI niche"
+  what={`Designing and shipping LLM-powered solutions, and judging honestly which use-cases are actually worth building.`}
+  tools={['Prompt design', 'Retrieval-augmented generation (RAG)', 'Embeddings & vector search (pgvector, Pinecone)', 'Agents & tool-use', 'LLM APIs (Claude, GPT)', 'MCP', 'Evals & guardrails']}
+  bar={`<strong>To get hired:</strong> build a working RAG assistant over a document set and explain its failure modes and where a human must stay in the loop. <strong>Nice-to-have:</strong> systematic evaluation, cost/latency trade-offs, and light fine-tuning know-how.`}
+  task={`Turn a client's vague "we want AI" into a scoped, phased proof-of-concept, and have the spine to say no to the parts that aren't ready.`}
+  prove={`<strong>Build:</strong> a focused LLM POC (e.g. RAG over your own notes) with a small eval set. <strong>Prove:</strong> a demo plus a write-up on what worked, what didn't, and why.`}
+/>
+
+<p class="footnote"><span class="footnote-mark">*</span> The “On the job” lines are sample examples of what everyday tasks can look like. Real work varies by firm, team, and project.</p>
