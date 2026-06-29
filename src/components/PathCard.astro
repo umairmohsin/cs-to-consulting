@@ -12,83 +12,171 @@ const isBiz = variant === 'biz';
 ---
 
 <a href={href} class:list={['pathcard', `pathcard--${variant}`]}>
-  <div class="pathcard__head">
-    <span class="pathcard__icon">
-      {
-        isBiz ? (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M3 3v18h18" />
-            <rect x="7" y="11" width="3" height="6" />
-            <rect x="13" y="7" width="3" height="10" />
-            <rect x="19" y="13" width="0.1" height="4" />
-          </svg>
-        ) : (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="4 7 9 12 4 17" />
-            <line x1="12" y1="17" x2="20" y2="17" />
-          </svg>
-        )
-      }
-    </span>
-    <span class="pathcard__arrow">→</span>
+  <!-- Top bar accent line -->
+  <div class="pathcard__accent-bar"></div>
+
+  <div class="pathcard__body">
+    <!-- Header -->
+    <div class="pathcard__head">
+      <span class:list={['pathcard__icon', isBiz ? 'pathcard__icon--biz' : 'pathcard__icon--tech']}>
+        {
+          isBiz ? (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 3v18h18" />
+              <rect x="7" y="11" width="3" height="6" />
+              <rect x="13" y="7" width="3" height="10" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="4 7 9 12 4 17" />
+              <line x1="12" y1="17" x2="20" y2="17" />
+            </svg>
+          )
+        }
+      </span>
+      <span class:list={['pathcard__badge', isBiz ? 'pathcard__badge--biz' : 'pathcard__badge--tech']}>
+        {isBiz ? 'Business Consulting' : 'Technical Consulting'}
+      </span>
+    </div>
+
+    <!-- Content -->
+    <h3 class="pathcard__title">{title}</h3>
+    <p class="pathcard__tagline">{tagline}</p>
+
+    <div class="pathcard__forwho">
+      <span class="pathcard__forwho-label">Best if you</span>
+      {forWho}
+    </div>
+
+    <!-- Skills -->
+    <ul class="pathcard__skills">
+      {skills.map((s) => <li>{s}</li>)}
+    </ul>
+
+    <!-- CTA -->
+    <div class="pathcard__cta">
+      <span>Explore the {isBiz ? 'business' : 'technical'} roadmap</span>
+      <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+        <path d="M3 7.5h9M8.5 4l3.5 3.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
   </div>
-  <span class:list={['pill', isBiz ? 'pill--biz' : 'pill--tech']}>
-    {isBiz ? 'Business Consulting' : 'Technical Consulting'}
-  </span>
-  <h3 class="pathcard__title">{title}</h3>
-  <p class="pathcard__tagline">{tagline}</p>
-
-  <p class="pathcard__forwho"><strong>Best if you:</strong> {forWho}</p>
-
-  <ul class="pathcard__skills">
-    {skills.map((s) => <li>{s}</li>)}
-  </ul>
-
-  <span class="pathcard__cta">Explore the {isBiz ? 'business' : 'technical'} roadmap →</span>
 </a>
 
 <style>
   .pathcard {
-    display: block;
+    display: flex;
+    flex-direction: column;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 28px;
-    transition: border-color 0.15s ease;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
     position: relative;
   }
-  .pathcard--biz { background: linear-gradient(180deg, var(--biz-soft), transparent 150px), var(--surface); }
-  .pathcard--tech { background: linear-gradient(180deg, var(--tech-soft), transparent 150px), var(--surface); }
+  .pathcard:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+  }
+  [data-theme='dark'] .pathcard:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+  }
   .pathcard--biz:hover { border-color: color-mix(in srgb, var(--biz) 50%, var(--border)); }
   .pathcard--tech:hover { border-color: color-mix(in srgb, var(--tech) 50%, var(--border)); }
 
-  .pathcard__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.1rem; }
-  .pathcard__icon {
-    display: grid; place-items: center;
-    width: 44px; height: 44px; border-radius: 11px;
-    border: 1px solid var(--border);
+  /* Accent top bar */
+  .pathcard__accent-bar {
+    height: 3px;
+    flex-shrink: 0;
   }
-  .pathcard--biz .pathcard__icon { color: var(--biz); background: var(--biz-soft); border-color: color-mix(in srgb, var(--biz) 35%, transparent); }
-  .pathcard--tech .pathcard__icon { color: var(--tech); background: var(--tech-soft); border-color: color-mix(in srgb, var(--tech) 35%, transparent); }
+  .pathcard--biz .pathcard__accent-bar { background: var(--biz); }
+  .pathcard--tech .pathcard__accent-bar { background: var(--tech); }
+
+  .pathcard__body { padding: 28px; flex: 1; display: flex; flex-direction: column; }
+
+  /* Head row */
+  .pathcard__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+
+  .pathcard__icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .pathcard__icon--biz { color: var(--biz); background: var(--biz-soft); border-color: color-mix(in srgb, var(--biz) 35%, transparent); }
+  .pathcard__icon--tech { color: var(--tech); background: var(--tech-soft); border-color: color-mix(in srgb, var(--tech) 35%, transparent); }
   .pathcard__icon svg { width: 22px; height: 22px; }
-  .pathcard__arrow { color: var(--text-faint); font-size: 1.2rem; }
-  .pathcard__title { margin: 0.7rem 0 0.4rem; }
-  .pathcard__tagline { margin: 0 0 1.2rem; line-height: 1.55; }
-  .pathcard__forwho { font-size: 0.98rem; color: var(--text-dim); }
-  .pathcard__forwho strong { color: var(--text); font-weight: 600; }
+
+  .pathcard__badge {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3em 0.7em;
+    border-radius: 6px;
+  }
+  .pathcard__badge--biz { color: var(--biz); background: var(--biz-soft); }
+  .pathcard__badge--tech { color: var(--tech); background: var(--tech-soft); }
+
+  /* Text */
+  .pathcard__title { font-family: var(--serif); font-size: 1.45rem; font-weight: 540; letter-spacing: -0.015em; margin: 0 0 0.5rem; color: var(--text); }
+  .pathcard__tagline { font-size: 0.97rem; line-height: 1.6; color: var(--text-dim); margin: 0 0 1.2rem; }
+
+  .pathcard__forwho {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    line-height: 1.55;
+    margin-bottom: 1.2rem;
+  }
+  .pathcard__forwho-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 0.3em;
+  }
+
+  /* Skills */
   .pathcard__skills {
-    list-style: none; padding: 0; margin: 1.1rem 0 1.4rem;
-    display: flex; flex-wrap: wrap; gap: 7px;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
   .pathcard__skills li {
-    font-size: 0.78rem;
-    padding: 0.3em 0.65em;
+    font-size: 0.76rem;
+    font-weight: 500;
+    padding: 0.3em 0.7em;
     border-radius: 6px;
     background: var(--surface-2);
     border: 1px solid var(--border);
     color: var(--text-dim);
   }
-  .pathcard__cta { font-weight: 550; font-size: 0.95rem; }
+
+  /* CTA row */
+  .pathcard__cta {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-top: 1.4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: gap 0.15s ease;
+  }
   .pathcard--biz .pathcard__cta { color: var(--biz); }
   .pathcard--tech .pathcard__cta { color: var(--tech); }
+  .pathcard:hover .pathcard__cta { gap: 0.65em; }
 </style>

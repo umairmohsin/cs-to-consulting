@@ -7,118 +7,201 @@ import ComparisonTable from '../components/ComparisonTable.astro';
 
 const edges = [
   {
-    n: '01',
-    accent: 'biz',
+    icon: 'tree',
     h: 'You already debug',
-    p: 'Breaking a system into parts is the exact move consulting calls an issue tree. You do it on instinct, most people have to be taught it.',
+    p: 'Breaking a system into parts is the exact move consulting calls an issue tree. You do it on instinct — most people have to be taught it.',
   },
   {
-    n: '02',
-    accent: 'tech',
+    icon: 'data',
     h: 'Data is not scary to you',
     p: 'A messy dataset or a 40-tab model makes most graduates freeze. You open it and start working. That composure reads as competence.',
   },
   {
-    n: '03',
-    accent: 'link',
+    icon: 'build',
     h: 'You can make things',
     p: 'A small script or a clean model that saves the team an afternoon is the fastest way a new joiner earns trust. Few of your peers can do it.',
   },
 ];
+
+const firms = ['McKinsey & Co.', 'BCG', 'Bain', 'Accenture', 'PwC', 'Deloitte'];
 ---
 
 <BaseLayout active="home">
-  <!-- Hero -->
-  <section class="lp-hero">
-    <div class="wrap lp-hero__inner">
-      <div class="lp-hero__copy">
-        <p class="eyebrow">A field guide for CS students · GCC &amp; abroad</p>
-        <h1 class="lp-hero__title">
-          A computer-science degree is a <span class="serif-i">good</span> way into consulting.
+
+  <!-- ── HERO ──────────────────────────────────────────────── -->
+  <section class="hero">
+    <!-- Dot pattern decorations -->
+    <div class="hero__dots hero__dots--tr" aria-hidden="true"></div>
+    <div class="hero__dots hero__dots--bl" aria-hidden="true"></div>
+
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <div class="eyebrow-pill">
+          <span class="dot">✦</span>
+          A field guide for CS students · GCC &amp; abroad
+        </div>
+
+        <h1 class="hero__title">
+          Your CS degree is a <em class="serif-i">head start</em><br />
+          into consulting.
         </h1>
-        <p class="lead lp-hero__sub">
-          Your CS degree isn't a detour into consulting it's a head start. This one treats it as
-          the advantage and lays out two honest pathways: <strong>Business</strong> consulting
-          (strategy &amp; management) and <strong>Technical</strong> consulting (AI &amp; data).
+
+        <p class="lead hero__lead">
+          It's not a detour, it's an advantage. This guide lays out two pathways:
+          <strong>Business consulting</strong> (strategy &amp; management) and
+          <strong>Technical consulting</strong> (AI &amp; data). Pick the one that fits how you
+          actually like to work.
         </p>
-        <div class="lp-hero__actions">
-          <a href="#quiz" class="btn btn--primary">Find your path</a>
-          <a href="#paths" class="btn btn--ghost">Compare the two</a>
+
+        <div class="hero__actions">
+          <a href="#quiz" class="btn btn--primary">
+            Find your path
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+              <path d="M3 7.5h9M8.5 4l3.5 3.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#paths" class="btn btn--amber">
+            Compare the two
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+              <path d="M3 7.5h9M8.5 4l3.5 3.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero__trust">
+          <p class="hero__trust-label">Preparing students targeting</p>
+          <div class="hero__trust-logos">
+            {firms.map((f, i) => (
+              <>
+                <span>{f}</span>
+                {i < firms.length - 1 && <span class="hero__trust-sep" aria-hidden="true">·</span>}
+              </>
+            ))}
+          </div>
         </div>
       </div>
-      <div class="lp-hero__art">
-        <HeroArt />
-      </div>
-    </div>
-  </section>
 
-  <!-- Why CS is an advantage -->
-  <section class="section--tight">
-    <div class="wrap">
-      <p class="eyebrow">Why you start ahead</p>
-      <div class="edges">
-        {
-          edges.map((e) => (
-            <div class:list={['edge', `edge--${e.accent}`]}>
-              <span class="edge__badge">
-                {e.n === '01' && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="6" cy="5" r="2.4" />
-                    <circle cx="6" cy="19" r="2.4" />
-                    <circle cx="17" cy="5" r="2.4" />
-                    <path d="M6 7.4v9.2" />
-                    <path d="M6 12h7a4 4 0 0 0 4-4V7.4" />
-                  </svg>
-                )}
-                {e.n === '02' && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <ellipse cx="12" cy="5.5" rx="8" ry="3" />
-                    <path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
-                    <path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
-                  </svg>
-                )}
-                {e.n === '03' && (
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14.7 6.3a3.8 3.8 0 0 0-5 5L4 17v3h3l5.7-5.7a3.8 3.8 0 0 0 5-5l-2.4 2.4-2-.4-.4-2 2.4-2.4z" />
-                  </svg>
-                )}
-              </span>
-              <h3 class="edge__h">{e.h}</h3>
-              <p class="edge__p">{e.p}</p>
+      <div class="hero__art">
+        <div class="hero__visual">
+
+          <!-- Top floating card — Business track -->
+          <div class="hero__float hero__float--biz">
+            <span class="hero__float-dot hero__float-dot--biz"></span>
+            <div>
+              <p class="hero__float-title">Business Consulting</p>
+              <p class="hero__float-sub">Strategy · Frameworks · Storytelling</p>
             </div>
-          ))
-        }
+            <span class="hero__float-arrow">→</span>
+          </div>
+
+          <!-- Central SVG diagram -->
+          <div class="hero__svg-wrap">
+            <HeroArt />
+          </div>
+
+          <!-- Bottom floating card — Technical track -->
+          <div class="hero__float hero__float--tech">
+            <span class="hero__float-dot hero__float-dot--tech"></span>
+            <div>
+              <p class="hero__float-title">Technical Consulting</p>
+              <p class="hero__float-sub">SQL · Python · AI &amp; Data</p>
+            </div>
+            <span class="hero__float-arrow">→</span>
+          </div>
+
+          <!-- Badge — quiz prompt -->
+          <div class="hero__quiz-badge">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+              <circle cx="7" cy="7" r="6" stroke="currentColor" stroke-width="1.3"/>
+              <path d="M5.5 5.5a1.5 1.5 0 0 1 3 0c0 1-1.5 1.5-1.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              <circle cx="7" cy="10.5" r="0.6" fill="currentColor"/>
+            </svg>
+            <span>Not sure which fits? Take the 60-second quiz</span>
+          </div>
+
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Quiz -->
+  <!-- ── WHY CS · DARK FEATURE SECTION ─────────────────────── -->
+  <section class="dark-section">
+    <div class="wrap">
+      <div class="eyebrow-pill eyebrow-pill--dark">
+        <span class="dot">✦</span>
+        Why you start ahead
+      </div>
+      <h2 class="dark-section__heading">
+        CS skills that every consulting team wants on the whiteboard.
+      </h2>
+
+      <div class="edges-grid">
+        {edges.map((e) => (
+          <div class="edge-card">
+            <div class="edge-card__icon" aria-hidden="true">
+              {e.icon === 'tree' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="6" cy="5" r="2.4" />
+                  <circle cx="6" cy="19" r="2.4" />
+                  <circle cx="17" cy="5" r="2.4" />
+                  <path d="M6 7.4v9.2" />
+                  <path d="M6 12h7a4 4 0 0 0 4-4V7.4" />
+                </svg>
+              )}
+              {e.icon === 'data' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <ellipse cx="12" cy="5.5" rx="8" ry="3" />
+                  <path d="M4 5.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
+                  <path d="M4 11.5v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" />
+                </svg>
+              )}
+              {e.icon === 'build' && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14.7 6.3a3.8 3.8 0 0 0-5 5L4 17v3h3l5.7-5.7a3.8 3.8 0 0 0 5-5l-2.4 2.4-2-.4-.4-2 2.4-2.4z" />
+                </svg>
+              )}
+            </div>
+            <h3 class="edge-card__title">{e.h}</h3>
+            <p class="edge-card__body">{e.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── QUIZ ───────────────────────────────────────────────── -->
   <section id="quiz" class="section section--alt">
     <div class="wrap">
       <div class="quiz-intro">
-        <p class="eyebrow">Not sure which way to go</p>
+        <div class="eyebrow-pill">
+          <span class="dot">?</span>
+          Not sure which way to go
+        </div>
         <h2>Six questions. Sixty seconds. No sign-up.</h2>
         <p class="lead">
-          It won't decide your career, but it's a fast, honest read on which roadmap to start with,
-          based on how you actually like to work.
+          It won't decide your career, but it's a fast, honest read on which roadmap to start
+          with — based on how you actually like to work.
         </p>
       </div>
       <PathQuiz client:visible />
     </div>
   </section>
 
-  <!-- Two paths -->
+  <!-- ── TWO PATHS ──────────────────────────────────────────── -->
   <section id="paths" class="section">
     <div class="wrap">
-      <p class="eyebrow">The two pathways</p>
-      <h2>Same problems. Different centre of gravity.</h2>
-      <p class="lead" style="margin-bottom: 36px;">
-        Business and technical consultants often sit in the same room on the same problem. The
-        difference is what you own, the <em>decision</em>, or the <em>thing that gets built</em>.
-        Plenty of CS grads start technical and grow into business-facing work; the rare person who
-        does both is paid accordingly.
-      </p>
-      <div class="grid-2">
+      <div class="paths-intro">
+        <div class="eyebrow-pill">
+          <span class="dot">→</span>
+          The two pathways
+        </div>
+        <h2>Same problems. Different centre of gravity.</h2>
+        <p class="lead">
+          Business and technical consultants often sit in the same room on the same problem. The
+          difference is what you own — the <em>decision</em>, or the <em>thing that gets built</em>.
+        </p>
+      </div>
+      <div class="grid-2 paths-grid">
         <PathCard
           variant="biz"
           title="Business Consulting"
@@ -139,86 +222,318 @@ const edges = [
     </div>
   </section>
 
-  <!-- Comparison -->
-  <section class="section--tight">
+  <!-- ── COMPARISON ─────────────────────────────────────────── -->
+  <section class="section--tight section--alt">
     <div class="wrap">
-      <h2>Side by side</h2>
-      <p class="lead" style="margin-bottom: 28px;">How the two tracks differ once you're actually doing the work.</p>
+      <div class="eyebrow-pill" style="margin-bottom: 1.4rem;">
+        <span class="dot">≡</span>
+        Side by side
+      </div>
+      <h2 style="margin-bottom: 0.5rem;">How the two tracks actually differ.</h2>
+      <p class="lead" style="margin-bottom: 28px;">Once you're doing the work day-to-day.</p>
       <ComparisonTable />
     </div>
   </section>
 
-  <!-- Closing -->
-  <section class="section">
-    <div class="wrap read">
-      <h2>If you remember one thing</h2>
-      <p class="lead">
-        Both paths reward the same move: take something big, vague, and intimidating and break it
-        into parts simple enough that a non-technical person can follow your thinking and agree with
-        your answer. That's the whole job. Your CS background just means you've been practising it
-        for years.
-      </p>
-      <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top: 24px;">
-        <a href="/resources" class="btn btn--primary">The meta-skill &amp; resources</a>
-        <a href="#quiz" class="btn btn--ghost">Take the quiz</a>
+  <!-- ── CLOSING CTA ────────────────────────────────────────── -->
+  <section class="cta-section">
+    <div class="wrap cta-section__inner">
+      <div class="cta-section__copy">
+        <h2 class="cta-section__heading">If you remember one thing</h2>
+        <p class="lead">
+          Both paths reward the same move: take something big, vague, and intimidating and break it
+          into parts simple enough that a non-technical person can follow your thinking and agree with
+          your answer. That's the whole job. Your CS background means you've been practising it for
+          years without knowing it.
+        </p>
+        <div class="cta-section__actions">
+          <a href="/resources" class="btn btn--primary">
+            The meta-skill &amp; resources
+            <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
+              <path d="M3 7.5h9M8.5 4l3.5 3.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="#quiz" class="btn btn--ghost">Take the quiz</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <style>
-    .lp-hero {
-      position: relative;
-      overflow: hidden;
-      padding: 64px 0 44px;
-      background:
-        radial-gradient(58% 70% at 88% 22%, color-mix(in srgb, var(--tech) 10%, transparent), transparent 70%),
-        radial-gradient(52% 64% at 72% 92%, color-mix(in srgb, var(--biz) 9%, transparent), transparent 70%);
-    }
-    .lp-hero__inner {
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 44px;
-      align-items: center;
-    }
-    .lp-hero__title {
-      font-size: clamp(2.3rem, 5vw, 3.5rem);
-      max-width: 15ch;
-      margin: 0;
-    }
-    .lp-hero__sub { margin: 1.3rem 0 0; }
-    .lp-hero__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 2rem; }
-    .lp-hero__art { display: flex; justify-content: center; }
-
-    .edges {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-    .edge { padding: 28px; border-right: 1px solid var(--border); }
-    .edge:last-child { border-right: 0; }
-    .edge__badge {
-      display: grid; place-items: center;
-      width: 42px; height: 42px; border-radius: 11px;
-      border: 1px solid var(--border); margin-bottom: 16px;
-    }
-    .edge__badge svg { width: 21px; height: 21px; }
-    .edge--biz .edge__badge { color: var(--biz); background: var(--biz-soft); border-color: color-mix(in srgb, var(--biz) 35%, transparent); }
-    .edge--tech .edge__badge { color: var(--tech); background: var(--tech-soft); border-color: color-mix(in srgb, var(--tech) 35%, transparent); }
-    .edge--link .edge__badge { color: var(--link); background: color-mix(in srgb, var(--link) 12%, transparent); border-color: color-mix(in srgb, var(--link) 35%, transparent); }
-    .edge__h { margin: 0 0 0.5rem; font-size: 1.2rem; }
-    .edge__p { margin: 0; font-size: 0.98rem; }
-    .quiz-intro { margin-bottom: 32px; max-width: 60ch; }
-
-    @media (max-width: 860px) {
-      .lp-hero__inner { grid-template-columns: 1fr; gap: 28px; }
-      .lp-hero__art { max-width: 380px; }
-    }
-    @media (max-width: 760px) {
-      .edges { grid-template-columns: 1fr; }
-      .edge { border-right: 0; border-bottom: 1px solid var(--border); }
-      .edge:last-child { border-bottom: 0; }
-    }
-  </style>
 </BaseLayout>
+
+<style>
+  /* ── Hero ───────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding: 72px 0 64px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  /* Dot grid decorations */
+  .hero__dots {
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    background-image: radial-gradient(circle, var(--border) 1.5px, transparent 1.5px);
+    background-size: 18px 18px;
+    pointer-events: none;
+    opacity: 0.6;
+  }
+  .hero__dots--tr { top: 24px; right: 32px; }
+  .hero__dots--bl { bottom: 24px; left: 32px; }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+  }
+
+  .hero__title {
+    font-size: clamp(2.5rem, 5.2vw, 4rem);
+    line-height: 1.05;
+    max-width: 16ch;
+    margin: 0 0 0.5em;
+  }
+
+  .hero__lead { margin: 0 0 0; }
+
+  .hero__actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .hero__trust {
+    margin-top: 2.4rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--border);
+  }
+  .hero__trust-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin: 0 0 0.6rem;
+  }
+  .hero__trust-logos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 0.5rem;
+    align-items: center;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-dim);
+  }
+  .hero__trust-sep { color: var(--text-faint); }
+
+  .hero__art {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* ── Hero visual composition ────────────────────────────── */
+  .hero__visual {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+
+  /* SVG in middle */
+  .hero__svg-wrap {
+    width: 100%;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Floating track cards */
+  .hero__float {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    width: calc(100% - 60px);
+    align-self: flex-end;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+    z-index: 2;
+  }
+  .hero__float--biz { align-self: flex-end; margin-bottom: -28px; margin-right: 0; }
+  .hero__float--tech { align-self: flex-start; margin-top: -28px; margin-left: 0; }
+
+  .hero__float:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+  }
+  [data-theme='dark'] .hero__float {
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    background: var(--surface);
+  }
+  [data-theme='dark'] .hero__float:hover {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+
+  /* Coloured dot */
+  .hero__float-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .hero__float-dot--biz { background: var(--biz); box-shadow: 0 0 0 3px var(--biz-soft); }
+  .hero__float-dot--tech { background: var(--tech); box-shadow: 0 0 0 3px var(--tech-soft); }
+
+  /* Card text */
+  .hero__float > div { flex: 1; min-width: 0; }
+  .hero__float-title {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .hero__float-sub {
+    margin: 0;
+    font-size: 0.75rem;
+    color: var(--text-faint);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hero__float-arrow {
+    font-size: 1rem;
+    color: var(--text-faint);
+    flex-shrink: 0;
+  }
+  .hero__float--biz .hero__float-arrow { color: var(--biz); }
+  .hero__float--tech .hero__float-arrow { color: var(--tech); }
+
+  /* Quiz nudge badge */
+  .hero__quiz-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 8px 14px;
+    border-radius: 99px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    font-size: 0.76rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    align-self: center;
+  }
+
+  /* ── Dark feature section ───────────────────────────────── */
+  .dark-section {
+    background: var(--dark-section-bg);
+    padding: 88px 0;
+    position: relative;
+  }
+
+  .dark-section__heading {
+    color: var(--dark-section-text);
+    font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+    max-width: 28ch;
+    margin-bottom: 3rem;
+  }
+
+  .edges-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .edge-card {
+    background: var(--dark-section-card);
+    border: 1px solid var(--dark-section-border);
+    border-radius: 16px;
+    padding: 28px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .edge-card:hover {
+    background: color-mix(in srgb, var(--dark-section-card) 80%, white 20%);
+    border-color: rgba(255,255,255,0.18);
+  }
+
+  .edge-card__icon {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    border: 1px solid var(--dark-section-border);
+    color: var(--cta-amber);
+    margin-bottom: 18px;
+    background: rgba(214, 167, 95, 0.1);
+  }
+  .edge-card__icon svg { width: 22px; height: 22px; }
+
+  .edge-card__title {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-weight: 540;
+    color: var(--dark-section-text);
+    margin: 0 0 0.55rem;
+    letter-spacing: -0.01em;
+  }
+  .edge-card__body {
+    font-size: 0.94rem;
+    line-height: 1.65;
+    color: var(--dark-section-muted);
+    margin: 0;
+  }
+
+  /* ── Quiz intro ─────────────────────────────────────────── */
+  .quiz-intro { margin-bottom: 32px; max-width: 58ch; }
+
+  /* ── Paths intro ────────────────────────────────────────── */
+  .paths-intro { margin-bottom: 32px; max-width: 60ch; }
+  .paths-grid { margin-top: 0; }
+
+  /* ── Closing CTA ────────────────────────────────────────── */
+  .cta-section {
+    padding: 96px 0;
+    background: var(--bg-2);
+    border-top: 1px solid var(--border-soft);
+  }
+  .cta-section__inner { max-width: 740px; }
+  .cta-section__heading {
+    font-size: clamp(1.8rem, 3.2vw, 2.6rem);
+    margin-bottom: 1rem;
+  }
+  .cta-section__actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  /* ── Responsive ─────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero__inner { grid-template-columns: 1fr; gap: 32px; }
+    .hero__art { max-width: 360px; }
+    .hero__title { max-width: none; }
+  }
+  @media (max-width: 680px) {
+    .edges-grid { grid-template-columns: 1fr; }
+    .hero { padding: 52px 0 44px; }
+    .dark-section { padding: 64px 0; }
+    .cta-section { padding: 64px 0; }
+  }
+</style>

@@ -2,100 +2,211 @@
 interface Props {
   variant: 'biz' | 'tech';
   name: string;
-  /** Optional role-lean tag, e.g. "Analytics · Engineering" */
   tag?: string;
-  /** One-line definition of the skill */
   what: string;
-  /** Named tools & techniques — the concrete stuff */
   tools: string[];
-  /** What "good enough to get hired" actually looks like */
   bar: string;
-  /** A concrete day-in-the-life task using this skill */
   task: string;
-  /** How to build it + how to prove it */
   prove: string;
 }
 const { variant, name, tag, what, tools, bar, task, prove } = Astro.props;
+const isBiz = variant === 'biz';
 ---
 
 <article class:list={['skill', `skill--${variant}`]}>
-  <div class="skill__top">
-    <h4 class="skill__name">{name}</h4>
-    {tag && <span class:list={['pill', `pill--${variant}`]}>{tag}</span>}
-  </div>
-  <p class="skill__what">{what}</p>
 
-  <div class="skill__tools">
-    {tools.map((t) => <span class="skill__tool">{t}</span>)}
+  <!-- Top: name + description + tools -->
+  <div class="skill__header">
+    <div class="skill__title-row">
+      <h4 class="skill__name">{name}</h4>
+      {tag && <span class:list={['skill__tag', isBiz ? 'skill__tag--biz' : 'skill__tag--tech']}>{tag}</span>}
+    </div>
+    <p class="skill__what">{what}</p>
+    <div class="skill__tools">
+      {tools.map((t) => <span class="skill__tool">{t}</span>)}
+    </div>
   </div>
 
-  <dl class="skill__rows">
-    <div class="skill__row">
-      <dt>Expected level</dt>
-      <dd set:html={bar} />
+  <!-- Bottom: three info blocks -->
+  <div class="skill__blocks">
+
+    <div class="skill__block">
+      <div class:list={['skill__block-icon', isBiz ? 'skill__block-icon--biz' : 'skill__block-icon--tech']}>
+        <!-- Target / hiring bar -->
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="10" cy="10" r="8" />
+          <circle cx="10" cy="10" r="4" />
+          <circle cx="10" cy="10" r="1.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <p class="skill__block-label">To get hired</p>
+      <p class="skill__block-body" set:html={bar} />
     </div>
-    <div class="skill__row">
-      <dt>On the job <span class="footnote-mark">*</span></dt>
-      <dd set:html={task} />
+
+    <div class="skill__block">
+      <div class:list={['skill__block-icon', isBiz ? 'skill__block-icon--biz' : 'skill__block-icon--tech']}>
+        <!-- Briefcase / on the job -->
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="7" width="16" height="11" rx="2" />
+          <path d="M7 7V5a3 3 0 0 1 6 0v2" />
+          <line x1="10" y1="12" x2="10" y2="12.5" stroke-width="2" />
+        </svg>
+      </div>
+      <p class="skill__block-label">On the job <span class="skill__asterisk">*</span></p>
+      <p class="skill__block-body" set:html={task} />
     </div>
-    <div class="skill__row">
-      <dt>Build &amp; prove it</dt>
-      <dd set:html={prove} />
+
+    <div class="skill__block">
+      <div class:list={['skill__block-icon', isBiz ? 'skill__block-icon--biz' : 'skill__block-icon--tech']}>
+        <!-- Checkmark / build & prove -->
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 10l4.5 4.5L16 6" />
+        </svg>
+      </div>
+      <p class="skill__block-label">Build &amp; prove it</p>
+      <p class="skill__block-body" set:html={prove} />
     </div>
-  </dl>
+
+  </div>
+
 </article>
 
 <style>
+  /* ── Card shell ────────────────────────────────────────────── */
   .skill {
     border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 22px 24px;
-    margin: 0 0 16px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin: 0 0 20px;
     background: var(--surface);
+    transition: border-color 0.15s ease;
   }
-  .skill--biz { border-left: 2px solid color-mix(in srgb, var(--biz) 55%, var(--border)); }
-  .skill--tech { border-left: 2px solid color-mix(in srgb, var(--tech) 55%, var(--border)); }
+  .skill--biz { border-top: 3px solid var(--biz); }
+  .skill--tech { border-top: 3px solid var(--tech); }
+  .skill:hover { border-color: var(--text-faint); }
+  .skill--biz:hover { border-top-color: var(--biz); }
+  .skill--tech:hover { border-top-color: var(--tech); }
 
-  .skill__top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; justify-content: space-between; }
-  .skill__name { font-family: var(--sans); font-size: 1.08rem; font-weight: 600; margin: 0; color: var(--text); }
-  .skill__what { margin: 0.5rem 0 0.9rem; color: var(--text-dim); font-size: 1.0rem; line-height: 1.5; }
+  /* ── Header ────────────────────────────────────────────────── */
+  .skill__header {
+    padding: 22px 24px 18px;
+    border-bottom: 1px solid var(--border-soft);
+  }
+  .skill__title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 0.55rem;
+  }
+  .skill__name {
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  .skill__tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.28em 0.65em;
+    border-radius: 6px;
+    flex-shrink: 0;
+  }
+  .skill__tag--biz { color: var(--biz); background: var(--biz-soft); }
+  .skill__tag--tech { color: var(--tech); background: var(--tech-soft); }
 
-  .skill__tools { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.1rem; }
+  .skill__what {
+    margin: 0 0 0.9rem;
+    color: var(--text-dim);
+    font-size: 0.97rem;
+    line-height: 1.6;
+  }
+
+  /* Tool chips */
+  .skill__tools { display: flex; flex-wrap: wrap; gap: 6px; }
   .skill__tool {
-    font-family: var(--mono);
-    font-size: 0.74rem;
+    font-size: 0.73rem;
+    font-weight: 500;
     color: var(--text-dim);
     background: var(--surface-2);
     border: 1px solid var(--border);
-    border-radius: 5px;
-    padding: 0.25em 0.55em;
+    border-radius: 6px;
+    padding: 0.28em 0.6em;
+    letter-spacing: 0.01em;
   }
 
-  .skill__rows { margin: 0; display: grid; gap: 0; }
-  .skill__row {
+  /* ── Three info blocks ─────────────────────────────────────── */
+  .skill__blocks {
     display: grid;
-    grid-template-columns: 132px 1fr;
-    gap: 18px;
-    padding: 11px 0;
-    border-top: 1px solid var(--border-soft);
+    grid-template-columns: repeat(3, 1fr);
+    /* no gap — use dividing borders instead */
+    background: var(--bg-2);
   }
-  .skill__row dt {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.07em;
+
+  .skill__block {
+    padding: 18px 20px 20px;
+    border-right: 1px solid var(--border-soft);
+  }
+  .skill__block:last-child { border-right: 0; }
+
+  /* Icon badge */
+  .skill__block-icon {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+    background: var(--surface);
+  }
+  .skill__block-icon svg { width: 16px; height: 16px; }
+  .skill__block-icon--biz { color: var(--biz); border-color: color-mix(in srgb, var(--biz) 35%, transparent); background: var(--biz-soft); }
+  .skill__block-icon--tech { color: var(--tech); border-color: color-mix(in srgb, var(--tech) 35%, transparent); background: var(--tech-soft); }
+
+  /* Label */
+  .skill__block-label {
+    margin: 0 0 0.45rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
     color: var(--text-faint);
-    padding-top: 0.15em;
   }
-  .skill__row dd { margin: 0; color: var(--text-dim); font-size: 0.97rem; line-height: 1.55; }
-  .skill__row dd :global(strong) { color: var(--text); font-weight: 600; }
-  .skill__row dd :global(code) {
-    font-family: var(--mono); font-size: 0.85em;
-    background: var(--surface-2); border: 1px solid var(--border);
-    padding: 0.08em 0.35em; border-radius: 4px; color: var(--code-text);
+  .skill__asterisk { color: var(--text-faint); }
+
+  /* Body text */
+  .skill__block-body {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.62;
+    color: var(--text-dim);
+  }
+  .skill__block-body :global(strong) { color: var(--text); font-weight: 600; }
+  .skill__block-body :global(code) {
+    font-family: var(--mono);
+    font-size: 0.83em;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.08em 0.35em;
+    border-radius: 4px;
+    color: var(--code-text);
   }
 
-  @media (max-width: 560px) {
-    .skill__row { grid-template-columns: 1fr; gap: 4px; }
+  /* ── Responsive ────────────────────────────────────────────── */
+  @media (max-width: 680px) {
+    .skill__blocks { grid-template-columns: 1fr; }
+    .skill__block {
+      border-right: 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .skill__block:last-child { border-bottom: 0; }
+    .skill__header { padding: 18px 18px 16px; }
+    .skill__block { padding: 16px 18px 18px; }
   }
 </style>

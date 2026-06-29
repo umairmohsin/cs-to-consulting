@@ -2,10 +2,12 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import mdx from '@astrojs/mdx';
+import tailwindcss from '@tailwindcss/vite';
 
-// https://astro.build/config
 export default defineConfig({
-  // Update `site` to your final deployed URL so OG tags and sitemaps resolve absolutely.
   site: 'https://cstoconsulting.vercel.app',
+  vite: {
+    plugins: [tailwindcss()],
+  },
   integrations: [react(), mdx()],
 });
